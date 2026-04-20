@@ -1,0 +1,13 @@
+.env
+backend/.env
+frontend/.env
+backend/token.pickle
+backend/credentials.json
+__pycache__/
+*.pyc
+node_modules/
+frontend/node_modules/
+.venv/
+dist/
+frontend/dist/
+generate_token.py

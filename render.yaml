@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: travel-planner-backend
+    runtime: python
+    buildCommand: cd frontend && npm install && npm run build && cd .. && pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    # GOOGLE_TOKEN_JSON is produced by running generate_token.py locally before deploy.
+    envVars:
+      - key: GEMINI_API_KEY
+        value: your_gemini_api_key
+      - key: GOOGLE_MAPS_API_KEY
+        value: your_google_maps_api_key
+      - key: GOOGLE_TOKEN_JSON
+        value: '{"token":"your_access_token","refresh_token":"your_refresh_token","token_uri":"https://oauth2.googleapis.com/token","client_id":"your_client_id","client_secret":"your_client_secret","scopes":["https://www.googleapis.com/auth/calendar","https://www.googleapis.com/auth/gmail.send"]}'
+      - key: GOOGLE_CREDENTIALS_JSON
+        value: '{"installed":{"client_id":"your_client_id","client_secret":"your_client_secret","auth_uri":"https://accounts.google.com/o/oauth2/auth","token_uri":"https://oauth2.googleapis.com/token"}}'
